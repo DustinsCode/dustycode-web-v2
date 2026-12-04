@@ -62,6 +62,10 @@ export default buildConfig({
         endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
         region: 'auto',
         forcePathStyle: true,
+        // AWS SDK v3 adds a CRC32 checksum of an empty body to presigned URLs by default,
+        // which R2 rejects for browser uploads. Only send checksums when an operation needs one.
+        requestChecksumCalculation: 'WHEN_REQUIRED',
+        responseChecksumValidation: 'WHEN_REQUIRED',
         credentials: {
           accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
           secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',

@@ -50,9 +50,9 @@ Commit the migration. Netlify runs `payload migrate` before each production buil
 ```json
 [
   {
-    "AllowedOrigins": ["http://localhost:3000", "https://YOUR-CMS-SITE.netlify.app"],
+    "AllowedOrigins": ["http://localhost:3000", "https://admin.dustycode.dev"],
     "AllowedMethods": ["GET", "PUT"],
-    "AllowedHeaders": ["content-type"],
+    "AllowedHeaders": ["content-type", "if-none-match"],
     "MaxAgeSeconds": 3600
   }
 ]
