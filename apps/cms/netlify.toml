@@ -1,0 +1,11 @@
+[build]
+  command = "bun run build:cms"
+  publish = "apps/cms/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Only production deploys apply migrations, so a deploy preview can never
+# change the production database schema.
+[context.production]
+  command = "bun run ci:cms"

@@ -12,11 +12,17 @@
     "build": "bun --filter '*' build",
     "build:web": "bun --filter web build",
     "build:cms": "bun --filter cms build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "ci:cms": "bun --filter cms ci"
   },
   "type": "module",
   "devDependencies": {
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^0.14.1"
-  }
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "sharp",
+    "unrs-resolver"
+  ]
 }
