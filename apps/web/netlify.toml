@@ -1,0 +1,9 @@
+# Netlify site settings: Package directory = apps/web, Base directory = (empty)
+# Commands run from the repo root; paths are relative to it.
+[build]
+  command = "bun run build:web"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
